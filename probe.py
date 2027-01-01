@@ -379,6 +379,35 @@ def write_outputs(results, method, warp_check):
     }
     with open(os.path.join(HERE, "nodes.json"), "w") as f:
         json.dump(nodes_json, f, ensure_ascii=False, indent=1)
+    # Mihomo subscription: same nodes as openvpn proxies + url-test group.
+    lines = ["mixed-port: 7890", "allow-lan: false", "mode: rule",
+             "log-level: info", "ipv6: true", "proxies:"]
+    names = []
+    for i, r in enumerate(kept, 1):
+        o = parse_ovpn(r["ovpn_text"]); b = o["blocks"]
+        name = f"JP-住宅{i:02d}"
+        names.append(name)
+        p = {"name": name, "type": "openvpn", "server": r["host"],
+             "port": r["port"], "proto": o["proto"], "dev": "tun",
+             "cipher": o["cipher"],
+             "data-ciphers": o["data_ciphers"] or [o["cipher"]],
+             "auth": o["auth"], "ca": b["ca"], "cert": b["cert"],
+             "key": b["key"], "udp": True, "remote-dns-resolve": True,
+             "dns": ["1.1.1.1", "8.8.8.8"]}
+        lines.append(f"  - name: {yaml_str(name)}")
+        for k, v in p.items():
+            if k != "name":
+                lines.append(f"    {k}: {json.dumps(v)}")
+    lines += ["proxy-groups:",
+              "  - name: 节点选择", "    type: select",
+              f"    proxies: {json.dumps(['自动选择'] + names + ['DIRECT'], ensure_ascii=False)}",
+              "  - name: 自动选择", "    type: url-test",
+              f"    proxies: {json.dumps(names, ensure_ascii=False)}",
+              "    url: http://www.gstatic.com/generate_204",
+              "    interval: 300",
+              "rules:", "  - GEOIP,CN,DIRECT", "  - MATCH,节点选择"]
+    with open(os.path.join(HERE, "mihomo.yaml"), "w") as f:
+        f.write("\n".join(lines) + "\n")
     print(f"kept {len(kept)} nodes, method={method}")
     return True
 
