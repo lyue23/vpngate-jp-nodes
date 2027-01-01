@@ -1,173 +1,133 @@
 {
- "updated_at": "2027-01-01T17:41:47Z",
+ "updated_at": "2027-01-01T23:55:20Z",
  "method": "warp->openvpn",
  "warp_check": {
   "ok": true,
   "loc": "US",
-  "ms": 545
+  "ms": 535
  },
- "candidates": 47,
- "passed": 18,
+ "candidates": 49,
+ "passed": 12,
  "nodes": [
   {
-   "hostname": "vpn834644939",
-   "ip": "126.216.4.150",
-   "host": "126.216.4.150",
-   "port": 1798,
+   "hostname": "vpn722313329",
+   "ip": "60.104.177.115",
+   "host": "60.104.177.115",
+   "port": 1393,
    "kind": "residential",
-   "delay_ms": 3334,
-   "speed_kbps": 2178,
-   "exit_ip": "126.216.4.150"
+   "delay_ms": 3256,
+   "speed_kbps": 2261,
+   "exit_ip": "60.104.177.115"
   },
   {
-   "hostname": "vpn101373190",
-   "ip": "118.104.193.159",
-   "host": "118.104.193.159",
-   "port": 1339,
+   "hostname": "vpn686159184",
+   "ip": "126.40.89.47",
+   "host": "126.40.89.47",
+   "port": 1669,
    "kind": "residential",
-   "delay_ms": 3192,
-   "speed_kbps": 2136,
-   "exit_ip": "118.104.193.159"
+   "delay_ms": 18370,
+   "speed_kbps": 2134,
+   "exit_ip": "126.40.89.47"
   },
   {
-   "hostname": "vpn215888696",
-   "ip": "153.204.142.154",
-   "host": "153.204.142.154",
-   "port": 1342,
+   "hostname": "vpn129214879",
+   "ip": "59.138.218.10",
+   "host": "59.138.218.10",
+   "port": 1767,
    "kind": "residential",
-   "delay_ms": 3294,
-   "speed_kbps": 2095,
-   "exit_ip": "153.204.142.154"
+   "delay_ms": 3689,
+   "speed_kbps": 2019,
+   "exit_ip": "59.138.218.10"
   },
   {
-   "hostname": "vpn114633678",
-   "ip": "121.118.21.79",
-   "host": "121.118.21.79",
-   "port": 1729,
+   "hostname": "vpn187166463",
+   "ip": "219.211.157.64",
+   "host": "219.211.157.64",
+   "port": 1750,
    "kind": "residential",
-   "delay_ms": 3269,
-   "speed_kbps": 2006,
-   "exit_ip": "121.118.21.79"
+   "delay_ms": 3130,
+   "speed_kbps": 1716,
+   "exit_ip": "219.211.157.64"
   },
   {
-   "hostname": "vpn291007099",
-   "ip": "126.62.77.28",
-   "host": "126.62.77.28",
-   "port": 1522,
+   "hostname": "vpn717671506",
+   "ip": "113.145.237.167",
+   "host": "113.145.237.167",
+   "port": 1870,
    "kind": "residential",
-   "delay_ms": 2975,
-   "speed_kbps": 1678,
-   "exit_ip": "126.62.77.28"
+   "delay_ms": 3684,
+   "speed_kbps": 1675,
+   "exit_ip": "113.145.237.167"
   },
   {
-   "hostname": "vpn934350931",
-   "ip": "106.159.47.126",
-   "host": "106.159.47.126",
-   "port": 1270,
+   "hostname": "vpn950256484",
+   "ip": "59.170.18.133",
+   "host": "59.170.18.133",
+   "port": 995,
    "kind": "residential",
-   "delay_ms": 3446,
-   "speed_kbps": 1646,
-   "exit_ip": "106.159.47.126"
+   "delay_ms": 3659,
+   "speed_kbps": 705,
+   "exit_ip": "59.170.23.76"
   },
   {
-   "hostname": "vpn190140048",
-   "ip": "124.110.175.78",
-   "host": "124.110.175.78",
-   "port": 1484,
+   "hostname": "vpn755967672",
+   "ip": "203.133.220.104",
+   "host": "203.133.220.104",
+   "port": 1731,
    "kind": "residential",
-   "delay_ms": 5402,
-   "speed_kbps": 1645,
-   "exit_ip": "124.110.175.78"
+   "delay_ms": 3914,
+   "speed_kbps": 376,
+   "exit_ip": "203.133.220.104"
   },
   {
-   "hostname": "vpn466203670",
-   "ip": "126.90.20.136",
-   "host": "126.90.20.136",
-   "port": 1292,
+   "hostname": "vpn146183221",
+   "ip": "124.212.251.101",
+   "host": "124.212.251.101",
+   "port": 1968,
    "kind": "residential",
-   "delay_ms": 3154,
-   "speed_kbps": 1641,
-   "exit_ip": "126.90.20.136"
-  },
-  {
-   "hostname": "vpn262026207",
-   "ip": "126.24.191.55",
-   "host": "126.24.191.55",
-   "port": 1673,
-   "kind": "residential",
-   "delay_ms": 3351,
-   "speed_kbps": 1629,
-   "exit_ip": "126.24.191.55"
-  },
-  {
-   "hostname": "vpn266441259",
-   "ip": "60.114.233.246",
-   "host": "60.114.233.246",
-   "port": 1777,
-   "kind": "residential",
-   "delay_ms": 3367,
-   "speed_kbps": 1382,
-   "exit_ip": "60.114.233.246"
-  },
-  {
-   "hostname": "vpn635253067",
-   "ip": "180.147.199.45",
-   "host": "180.147.199.45",
-   "port": 1257,
-   "kind": "residential",
-   "delay_ms": 3609,
-   "speed_kbps": null,
-   "exit_ip": "180.147.199.45"
-  },
-  {
-   "hostname": "vpn756250316",
-   "ip": "126.129.10.56",
-   "host": "126.129.10.56",
-   "port": 1422,
-   "kind": "residential",
-   "delay_ms": 3258,
-   "speed_kbps": null,
-   "exit_ip": "126.129.10.56"
-  },
-  {
-   "hostname": "public-vpn-189",
-   "ip": "219.100.37.180",
-   "host": "219.100.37.180",
-   "port": 443,
-   "kind": "datacenter",
-   "delay_ms": 4989,
-   "speed_kbps": null,
-   "exit_ip": "219.100.37.244"
-  },
-  {
-   "hostname": "public-vpn-252",
-   "ip": "219.100.37.175",
-   "host": "219.100.37.175",
-   "port": 443,
-   "kind": "datacenter",
-   "delay_ms": 4647,
-   "speed_kbps": null,
-   "exit_ip": "219.100.37.243"
-  },
-  {
-   "hostname": "vpn495179031",
-   "ip": "119.244.114.221",
-   "host": "119.244.114.221",
-   "port": 1426,
-   "kind": "residential",
-   "delay_ms": 5173,
+   "delay_ms": 2788,
    "speed_kbps": null,
    "exit_ip": null
   },
   {
-   "hostname": "vpn838701359",
-   "ip": "180.197.101.139",
-   "host": "180.197.101.139",
-   "port": 1862,
-   "kind": "residential",
-   "delay_ms": 4976,
+   "hostname": "public-vpn-145",
+   "ip": "219.100.37.118",
+   "host": "219.100.37.118",
+   "port": 443,
+   "kind": "datacenter",
+   "delay_ms": 3498,
    "speed_kbps": null,
-   "exit_ip": "180.197.101.139"
+   "exit_ip": null
+  },
+  {
+   "hostname": "vpn369400625",
+   "ip": "60.108.166.41",
+   "host": "60.108.166.41",
+   "port": 1566,
+   "kind": "residential",
+   "delay_ms": 4549,
+   "speed_kbps": null,
+   "exit_ip": null
+  },
+  {
+   "hostname": "public-vpn-74",
+   "ip": "219.100.37.26",
+   "host": "219.100.37.26",
+   "port": 443,
+   "kind": "datacenter",
+   "delay_ms": 3012,
+   "speed_kbps": null,
+   "exit_ip": "219.100.37.234"
+  },
+  {
+   "hostname": "public-vpn-122",
+   "ip": "219.100.37.62",
+   "host": "219.100.37.62",
+   "port": 443,
+   "kind": "datacenter",
+   "delay_ms": 5188,
+   "speed_kbps": null,
+   "exit_ip": null
   }
  ]
 }
