@@ -20,7 +20,7 @@ MIHOMO = os.path.join(HERE, "tools", "mihomo")
 CTRL = "http://127.0.0.1:19090"
 MIXED = 17890
 CSV_URL = "https://www.vpngate.net/api/iphone/"
-MAX_CANDIDATES = 40
+MAX_CANDIDATES = 150
 KEEP = 16          # usque: one config holds at most 16 remotes
 MIN_KEEP = 6       # fewer passes than this: keep previous outputs
 
@@ -318,9 +318,9 @@ def probe_all(nodes, warp):
             print(json.dumps({k: res.get(k) for k in
                               ("name", "tunnel_ok", "delay_ms", "error")}),
                   flush=True)
-        # Speed-test the 20 fastest tunnels, keep the best KEEP overall.
+        # Speed-test the 40 fastest tunnels, keep the best KEEP overall.
         passed = sorted([r for r in results if r["tunnel_ok"]],
-                        key=lambda r: r["delay_ms"])[:20]
+                        key=lambda r: r["delay_ms"])[:40]
         by_name = {n["name"]: n for n in nodes}
         for res in passed:
             try:
