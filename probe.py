@@ -130,8 +130,7 @@ def fetch_candidates():
     for row in csv.DictReader(io.StringIO("\n".join(lines))):
         if row.get("CountryShort") != "JP":
             continue
-        if row["HostName"].lower().startswith("public-vpn"):
-            continue  # residential only
+        kind = "datacenter" if row["HostName"].lower().startswith("public-vpn") else "residential"
         try:
             ovpn_text = base64.b64decode(row["OpenVPN_ConfigData_Base64"]).decode(
                 "utf-8", "replace")
@@ -148,14 +147,14 @@ def fetch_candidates():
             except Exception:
                 return default
         nodes.append({
-            "name": f"JP-{row['HostName']}", "hostname": row["HostName"],
+            "name": f"JP-{row['HostName']}", "hostname": row["HostName"], "kind": kind,
             "ip": row["IP"], "host": o["remote"][0], "port": o["remote"][1],
             "score": num("Score"), "ping": num("Ping", 9999),
             "speed_bps": num("Speed"), "sessions": num("NumVpnSessions"),
             "ovpn_text": ovpn_text, "ovpn_parsed": o,
         })
     # Prefer fast, low-ping, not-overloaded volunteers.
-    nodes.sort(key=lambda n: (-(n["speed_bps"] / 1e6) + n["ping"] / 10
+    nodes.sort(key=lambda n: ((0 if n["kind"]=="residential" else 50) -(n["speed_bps"] / 1e6) + n["ping"] / 10
                               + n["sessions"] * 2))
     seen, uniq = set(), []
     for n in nodes:
@@ -302,7 +301,7 @@ def probe_all(nodes, warp):
             if not warp_check.get("ok"):
                 return warp_check, None  # caller retries direct
         for n in nodes:
-            res = {k: n[k] for k in ("name", "hostname", "ip", "host", "port")}
+            res = {k: n[k] for k in ("name", "hostname", "ip", "host", "port", "kind")}
             try:
                 select(n["name"])
                 status, body, dt = socks_fetch(
@@ -374,7 +373,7 @@ def write_outputs(results, method, warp_check):
         "candidates": len(results),
         "passed": len(passed),
         "nodes": [{k: r.get(k) for k in
-                   ("hostname", "ip", "host", "port", "delay_ms",
+                   ("hostname", "ip", "host", "port", "kind", "delay_ms",
                     "speed_kbps", "exit_ip")} for r in kept],
     }
     with open(os.path.join(HERE, "nodes.json"), "w") as f:
