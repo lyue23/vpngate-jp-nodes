@@ -1,0 +1,52 @@
+name: probe-jp-nodes
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Mihomo and wgcf
+        env:
+          MIHOMO_VERSION: v1.19.36
+          WGCF_VERSION: v2.2.29
+        run: |
+          mkdir -p tools
+          curl -fsSL -o tools/mihomo.gz \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
+          gunzip -f tools/mihomo.gz
+          chmod +x tools/mihomo
+          curl -fsSL -o tools/wgcf \
+            "https://github.com/ViRb3/wgcf/releases/download/${WGCF_VERSION}/wgcf_${WGCF_VERSION#v}_linux_amd64"
+          chmod +x tools/wgcf
+          tools/mihomo -v | head -1
+
+      - name: Probe Japan residential nodes (WARP -> OpenVPN)
+        env:
+          WARP_PROFILE: ${{ secrets.WARP_PROFILE }}
+        run: python3 probe.py
+
+      - name: Commit updated nodes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "JP-住宅轮换.ovpn" nodes.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "probe: update JP nodes $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
